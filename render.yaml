@@ -1,0 +1,16 @@
+﻿services:
+  - type: web
+    name: aitranslator
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: MODEL_NAME
+        value: Helsinki-NLP/opus-mt-en-hi
+      - key: MAX_INPUT_CHARS
+        value: 2000
+      - key: MAX_OUTPUT_TOKENS
+        value: 256
